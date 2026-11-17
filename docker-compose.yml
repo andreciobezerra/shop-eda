@@ -6,11 +6,7 @@ services:
     container_name: shop-eda-api
     ports:
       - '3000:3000'
-    env_file:
-      - ./apps/api/.env
-    environment:
-      DB_HOST: ${DB_HOST:-postgres}
-      PORT: ${PORT:-3000}
+    env_file: .env
     depends_on:
       postgres:
         condition: service_healthy
@@ -23,17 +19,15 @@ services:
     container_name: shop-eda-db
     ports:
       - '5432:5432'
-    env_file:
-      - ./apps/api/.env
     environment:
+      # ${...} now resolves from the root .env via Compose interpolation
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
-      POSTGRES_HOST: postgres
     volumes:
       - ./apps/api/postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME} -d ${DB_NAME}']
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
       interval: 5s
       timeout: 5s
       retries: 5

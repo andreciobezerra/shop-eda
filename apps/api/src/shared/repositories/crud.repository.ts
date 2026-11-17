@@ -1,4 +1,4 @@
-import { EntityModel } from "./entity.model";
+import { EntityModel } from "../domain/entity.model";
 
 /**
  * Persistence-agnostic CRUD contract used by application services.

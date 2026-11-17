@@ -1,4 +1,4 @@
-import { IDto } from "../shared/interfaces/dto.interface";
+import { IDto } from "../shared/dtos/dto.interface";
 import { UserModel } from "./user.model";
 
 export class UserDto implements IDto<UserModel> {

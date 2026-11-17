@@ -3,7 +3,6 @@ dist
 coverage
 *.js.map
 .env
-.env.local
 .DS_Store
 
 # Postgres data
