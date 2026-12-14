@@ -11,7 +11,7 @@ import {
   NotFoundException,
   Patch,
 } from "@nestjs/common";
-import { ZodValidationPipe } from "../shared/pipes/zod-validation.pipe";
+import { ZodValidationPipe } from "@shared/pipes/zod-validation.pipe";
 import { UserDto } from "./user.dto";
 import {
   CreateUserInput,

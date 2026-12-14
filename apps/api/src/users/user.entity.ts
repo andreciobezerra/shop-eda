@@ -1,5 +1,5 @@
 import { defineEntity, p } from "@mikro-orm/core";
-import { BaseEntitySchema } from "../shared/entities/base.entity";
+import { BaseEntitySchema } from "@shared/entities/base.entity";
 
 const UserSchema = defineEntity({
   name: "User",

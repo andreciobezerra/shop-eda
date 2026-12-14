@@ -1,4 +1,4 @@
-import { EntityModel } from "../shared/domain/entity.model";
+import { EntityModel } from "@shared/domain/entity.model";
 
 export interface UserModel extends EntityModel {
   name: string;

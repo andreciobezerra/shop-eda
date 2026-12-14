@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { BaseMapper } from "../shared/mappers/base.mapper";
+import { BaseMapper } from "@shared/mappers/base.mapper";
 import { UserDto } from "./user.dto";
 import { UserModel } from "./user.model";
 

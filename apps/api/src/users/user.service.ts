@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { CrudService } from "../shared/services/crud.service";
+import { CrudService } from "@shared/services/crud.service";
 import { UserDto } from "./user.dto";
 import { UserMapper } from "./user.mapper";
 import { UserModel } from "./user.model";

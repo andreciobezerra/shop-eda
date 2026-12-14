@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { EntityManager } from "@mikro-orm/core";
-import { MikroOrmCrudRepository } from "../shared/infrastructure/mikro-orm/mikro-orm-crud.repository";
+import { MikroOrmCrudRepository } from "@shared/infrastructure/mikro-orm/mikro-orm-crud.repository";
 import { User } from "./user.entity";
 import { UserModel } from "./user.model";
 import { UserRepository } from "./user.repository";

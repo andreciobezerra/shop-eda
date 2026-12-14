@@ -1,6 +1,8 @@
-import { IDto } from "../shared/dtos/dto.interface";
+import { Immutable } from "@shared/decorators";
+import { IDto } from "@shared/dtos/dto.interface";
 import { UserModel } from "./user.model";
 
+@Immutable
 export class UserDto implements IDto<UserModel> {
   readonly id: number;
   readonly name: string;
