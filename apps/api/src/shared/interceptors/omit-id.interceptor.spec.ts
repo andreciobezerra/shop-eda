@@ -1,6 +1,6 @@
 import { CallHandler, ExecutionContext } from "@nestjs/common";
 import { firstValueFrom, of } from "rxjs";
-import { UserDto } from "../../users/user.dto";
+import { UserDto } from "../../users/business/user.dto";
 import { OmitIdInterceptor } from "./omit-id.interceptor";
 
 const context = {} as ExecutionContext;

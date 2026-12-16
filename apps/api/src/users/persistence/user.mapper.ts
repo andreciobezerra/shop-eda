@@ -1,6 +1,6 @@
 import { Mapper } from "@shared/mappers/mapper.interface";
-import { User } from "./user.entity";
-import { UserDto } from "./user.dto";
+import { User } from "../business/user.entity";
+import { UserDto } from "../business/user.dto";
 
 export class UserMapper {
   static fromEntity(entity: User): UserDto {

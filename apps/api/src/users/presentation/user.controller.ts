@@ -13,9 +13,13 @@ import {
   UsePipes,
 } from "@nestjs/common";
 import { ZodValidationPipe } from "@shared/pipes/zod-validation.pipe";
-import { CreateUserDto, UpdateUserDto, UserResponseDto } from "./user.dto";
+import {
+  CreateUserDto,
+  UpdateUserDto,
+  UserResponseDto,
+} from "../business/user.dto";
 import { createUserSchema, updateUserSchema } from "./user.schema";
-import { UserService } from "./user.service";
+import { UserService } from "../business/user.service";
 
 @Controller("users")
 export class UserController {

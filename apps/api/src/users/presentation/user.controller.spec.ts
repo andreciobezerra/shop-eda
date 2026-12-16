@@ -1,8 +1,8 @@
 import { jest } from "@jest/globals";
 import { INTERCEPTORS_METADATA } from "@nestjs/common/constants";
 import { UserController } from "./user.controller";
-import { UserDto } from "./user.dto";
-import { UserService } from "./user.service";
+import { UserDto } from "../business/user.dto";
+import { UserService } from "../business/user.service";
 
 const makeUser = (id: number): UserDto =>
   new UserDto({

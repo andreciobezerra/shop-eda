@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { CrudService } from "@shared/services/crud.service";
 import { CreateUserDto, UpdateUserDto, UserDto } from "./user.dto";
-import { UserRepository } from "./user.repository";
+import { UserRepository } from "../persistence/user.repository";
 
 @Injectable()
 export class UserService extends CrudService<

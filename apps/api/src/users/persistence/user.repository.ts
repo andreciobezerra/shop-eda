@@ -1,5 +1,5 @@
 import { CrudRepository } from "@shared/repositories/crud.repository";
-import { CreateUserDto, UpdateUserDto, UserDto } from "./user.dto";
+import { CreateUserDto, UpdateUserDto, UserDto } from "../business/user.dto";
 
 export interface UserRepository extends CrudRepository<
   UserDto,
