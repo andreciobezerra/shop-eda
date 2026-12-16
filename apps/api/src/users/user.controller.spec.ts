@@ -73,6 +73,13 @@ describe("UserController", () => {
     expect(userService.update).toHaveBeenCalledWith(2, { name: "bruno" });
   });
 
+  it("deletes a user via the service", async () => {
+    userService.delete.mockResolvedValue(true);
+
+    await expect(controller.delete(3)).resolves.toBeUndefined();
+    expect(userService.delete).toHaveBeenCalledWith(3);
+  });
+
   it("throws NotFoundException when the service returns null", async () => {
     userService.find.mockResolvedValue(null);
     userService.update.mockResolvedValue(null);

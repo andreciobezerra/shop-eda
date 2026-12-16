@@ -1,9 +1,10 @@
-import { CrudRepository } from "../repositories/crud.repository";
+import { CrudRepository } from "@shared/repositories/crud.repository";
 
 /**
  * Generic CRUD application service.
  *
- * Only DTOs flow through the service layer; repositories return DTOs directly.
+ * Depends only on the repository contract, so no persistence details or
+ * entities leak into the service layer.
  */
 export abstract class CrudService<TDto, TCreateDto, TUpdateDto> {
   constructor(
