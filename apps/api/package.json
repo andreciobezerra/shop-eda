@@ -10,7 +10,7 @@
     "start:prod": "node dist/main",
     "lint": "oxlint --fix src test",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "test": "jest",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
