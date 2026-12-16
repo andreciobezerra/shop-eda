@@ -1,13 +1,12 @@
 import { CrudRepository } from "@shared/repositories/crud.repository";
-import { UserModel } from "./user.model";
-import { CreateUserInput, UpdateUserInput } from "./user.schema";
+import { CreateUserDto, UpdateUserDto, UserDto } from "./user.dto";
 
 export interface UserRepository extends CrudRepository<
-  UserModel,
-  CreateUserInput,
-  UpdateUserInput
+  UserDto,
+  CreateUserDto,
+  UpdateUserDto
 > {
-  findByEmail(email: string): Promise<UserModel | null>;
+  findByEmail(email: string): Promise<UserDto | null>;
 }
 
 export const UserRepository = Symbol("UserRepository");
