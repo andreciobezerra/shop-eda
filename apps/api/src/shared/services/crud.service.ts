@@ -1,48 +1,36 @@
 import { CrudRepository } from "../repositories/crud.repository";
-import { EntityModel } from "../domain/entity.model";
-import { IDto, UpdatedDto } from "../dtos/dto.interface";
-import { IMapper } from "../mappers/mapper.interface";
 
-export abstract class CrudService<
-  T extends EntityModel,
-  D extends IDto<T>,
-  C,
-  U extends UpdatedDto<T>,
-> {
+/**
+ * Generic CRUD application service.
+ *
+ * Only DTOs flow through the service layer; repositories return DTOs directly.
+ */
+export abstract class CrudService<TDto, TCreateDto, TUpdateDto> {
   constructor(
-    protected readonly repository: CrudRepository<T, C, U>,
-    protected readonly mapper: IMapper<T, D>,
+    protected readonly repository: CrudRepository<TDto, TCreateDto, TUpdateDto>,
   ) {}
 
-  async find(id: number | string): Promise<D | null> {
-    const entity = await this.repository.find(id);
-
-    return entity ? this.mapper.fromEntity(entity) : null;
+  find(id: number): Promise<TDto | null> {
+    return this.repository.find(id);
   }
 
-  async findAll(
-    filters: Partial<T> = {},
-    limit: number = 10,
-    offset: number = 0,
-  ): Promise<D[]> {
-    const entities = await this.repository.findAll(filters, limit, offset);
-
-    return this.mapper.fromEntities(entities);
+  findAll(
+    filters: Partial<TDto> = {},
+    limit = 10,
+    offset = 0,
+  ): Promise<TDto[]> {
+    return this.repository.findAll(filters, limit, offset);
   }
 
-  async create(data: C): Promise<D> {
-    const entity = await this.repository.create(data);
-
-    return this.mapper.fromEntity(entity);
+  create(data: TCreateDto): Promise<TDto> {
+    return this.repository.create(data);
   }
 
-  async update(id: number | string, data: U): Promise<D | null> {
-    const entity = await this.repository.update(id, data);
-
-    return entity ? this.mapper.fromEntity(entity) : null;
+  update(id: number, data: TUpdateDto): Promise<TDto | null> {
+    return this.repository.update(id, data);
   }
 
-  async delete(id: number | string): Promise<boolean> {
+  delete(id: number): Promise<boolean> {
     return this.repository.delete(id);
   }
 }
