@@ -1,7 +1,7 @@
+import { baseSchema } from "@shared/schemas";
 import { z } from "zod";
 
-export const productSchema = z.object({
-  id: z.number().int(),
+export const productSchema = baseSchema.extend({
   name: z.string().trim().min(1),
   description: z.string().trim().nullable(),
   sku: z.string().trim().min(1),
@@ -10,8 +10,6 @@ export const productSchema = z.object({
     .trim()
     .regex(/^\d+(\.\d{1,2})?$/, "Invalid price format"),
   stock: z.number().int().min(0),
-  createdAt: z.coerce.date(),
-  updatedAt: z.coerce.date(),
 });
 
 export const createProductSchema = productSchema.omit({

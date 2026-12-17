@@ -1,13 +1,11 @@
+import { baseSchema } from "@shared/schemas";
 import { z } from "zod";
 
-export const userSchema = z.object({
-  id: z.number().int(),
+export const userSchema = baseSchema.extend({
   name: z.string().trim().min(1),
   email: z.email(),
   birthdate: z.coerce.date(),
   idDocument: z.string().trim().min(1),
-  createdAt: z.coerce.date(),
-  updatedAt: z.coerce.date(),
 });
 
 export const createUserSchema = userSchema.omit({
